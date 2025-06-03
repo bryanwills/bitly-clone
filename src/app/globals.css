@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 246 246 241; /* #f6f6f1 - cream */
+  --foreground: 8 31 61; /* #081f3d - navy */
+  --card: 255 255 255;
+  --card-foreground: 8 31 61;
+  --popover: 255 255 255;
+  --popover-foreground: 8 31 61;
+  --primary: 240 100 7; /* #f06407 - orange */
+  --primary-foreground: 255 255 255;
+  --secondary: 8 31 61; /* #081f3d - navy */
+  --secondary-foreground: 255 255 255;
+  --muted: 217 146 64; /* #d99240 - gold */
+  --muted-foreground: 8 31 61;
+  --accent: 93 172 225; /* #5dace1 - blue */
+  --accent-foreground: 8 31 61;
+  --destructive: 255 62 0;
+  --destructive-foreground: 255 255 255;
+  --border: 217 146 64;
+  --input: 255 255 255;
+  --ring: 240 100 7;
+  --radius: 0.5rem;
+  --chart-1: 240 100 7;
+  --chart-2: 8 31 61;
+  --chart-3: 93 172 225;
+  --chart-4: 217 146 64;
+  --chart-5: 153 162 170;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 8 31 61;
+    --foreground: 246 246 241;
+    --card: 15 45 75;
+    --card-foreground: 246 246 241;
+    --popover: 15 45 75;
+    --popover-foreground: 246 246 241;
+    --primary: 240 100 7;
+    --primary-foreground: 255 255 255;
+    --secondary: 217 146 64;
+    --secondary-foreground: 8 31 61;
+    --muted: 30 60 90;
+    --muted-foreground: 153 162 170;
+    --accent: 93 172 225;
+    --accent-foreground: 8 31 61;
+    --destructive: 255 62 0;
+    --destructive-foreground: 255 255 255;
+    --border: 30 60 90;
+    --input: 15 45 75;
+    --ring: 240 100 7;
+  }
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Custom Bitly-inspired styles */
+.bg-navy {
+  background-color: #081f3d;
+}
+
+.bg-orange {
+  background-color: #f06407;
+}
+
+.bg-cream {
+  background-color: #f6f6f1;
+}
+
+.text-navy {
+  color: #081f3d;
+}
+
+.text-orange {
+  color: #f06407;
+}
+
+.border-orange {
+  border-color: #f06407;
+}
+
+/* Hero gradient background */
+.hero-gradient {
+  background: linear-gradient(135deg, #081f3d 0%, #0a2550 50%, #081f3d 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(93, 172, 225, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(240, 100, 7, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(217, 146, 64, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
